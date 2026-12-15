@@ -120,6 +120,24 @@
     }
     .decisions dt { font-weight: 730; }
     .decisions dd { color: var(--muted); }
+    .outcome-highlight {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.45rem clamp(1rem, 4vw, 2.2rem);
+      padding: clamp(1.1rem, 3vw, 1.9rem);
+      margin-top: 1.2rem;
+      background: var(--light);
+      border-left: 4px solid var(--accent);
+    }
+    .outcome-highlight h3 { margin-bottom: 0.2rem; }
+    .outcome-highlight p { color: var(--muted); }
+    .outcome-highlight .outcome-number {
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+    }
     .outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.8rem; margin-top: 1.25rem; }
     .outcomes > div { border-left: 2px solid var(--accent); padding-left: 0.85rem; }
     .outcomes p { color: var(--muted); }
@@ -130,7 +148,7 @@
       .wrap { width: min(100% - 32px, 1100px); }
       .facts, .split, .workstreams, .decisions > div, .outcomes { grid-template-columns: 1fr; }
     }
-    @media (max-width: 390px) { .flow, .scope { grid-template-columns: 1fr; } }
+    @media (max-width: 390px) { .flow, .scope, .outcome-highlight { grid-template-columns: 1fr; } }
     @media print {
       @page { margin: 0.55in; }
       body, .dark, .example { background: white; color: black; }
@@ -244,23 +262,29 @@
 
     <section class="section" aria-labelledby="results">
       <h2 id="results">Operational outcomes</h2>
-      <p class="copy">The redesign removed a routine filing step and made it easier for staff to see what needed attention as work moved through intake, school outreach, and reconciliation.</p>
+      <div class="outcome-highlight">
+        <p class="outcome-number">3×</p>
+        <div>
+          <h3>Academic-year service delivery</h3>
+          <p>The redesigned workflows supported a threefold increase in service delivery during the academic year. Staff could track activity, identify students who needed support, and carry out interventions sooner.</p>
+        </div>
+      </div>
       <div class="outcomes">
         <div>
           <h3>Less manual handling at intake</h3>
           <p>Electronic submissions and Power Automate took routine application filing out of the staff workflow. The intake tracker gave staff a shared place to pick up the next step, whether that was reviewing documentation, checking eligibility, or scheduling an interview.</p>
         </div>
         <div>
-          <h3>Easier access to records across program years</h3>
-          <p>Consolidating five years of program records in SharePoint gave staff one place to look for prior-year material. The current intake and budget pages put active trackers alongside the guidance staff needed to use them.</p>
+          <h3>Faster student follow-up</h3>
+          <p>Staff could review visit and attendance records alongside student milestones to see who needed support. Keeping the service record and follow-up information accessible made it easier to recognize an issue, agree on the next action, and act on it sooner.</p>
         </div>
         <div>
-          <h3>Visit records supported outreach decisions</h3>
-          <p>Standardized visit documentation made it easier to review activity across schools. I reviewed visit, recruiting, and attendance data to see where outreach had occurred and which participants needed follow-up. Those records also informed leadership updates and federal reporting.</p>
+          <h3>Better communication across stakeholders</h3>
+          <p>Staff had a common reference for what had happened and what still needed attention. That improved handoffs within the team and gave conversations with school partners and updates to program leadership a clearer starting point.</p>
         </div>
         <div>
-          <h3>Clearer handoff from expense tracking to reconciliation</h3>
-          <p>Staff could see the purchasing and reconciliation steps alongside the expense tracker. Recording an expense gave staff a reference for the next step, which could include checking a receipt, confirming a submission, or verifying the grant allocation.</p>
+          <h3>More accessible records and procedures</h3>
+          <p>Consolidating five years of program records in SharePoint gave staff one place to look for prior-year material. The intake and budget pages placed active trackers alongside the procedures staff needed to review applications or reconcile expenses.</p>
         </div>
       </div>
     </section>
