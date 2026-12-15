@@ -3,102 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nathan Hollister’s project management work sample for WVU Tech’s 2026 Upward Bound Summer Academy.">
+  <meta name="description" content="How Nathan Hollister helped deliver WVU Tech’s 2026 Upward Bound Summer Academy, from recruiting instructors to preparing for residential instruction.">
   <meta name="theme-color" content="#f7f6f0">
-  <title>Upward Bound Summer Academy | Nathan Hollister</title>
+  <title>Planning the Upward Bound Summer Academy | Nathan Hollister</title>
   <style>
     :root {
       color-scheme: light;
       --paper: #f7f6f0;
-      --ink: #172f29;
-      --muted: #485f56;
-      --green: #244d3d;
-      --line: #cad5c9;
-      --light: #e5ebe0;
+      --ink: #152d27;
+      --muted: #465e54;
+      --green: #234a3c;
+      --light: #e8ede4;
+      --line: #c7d2c7;
       --white: #fffef9;
       font-family: system-ui, sans-serif;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid #9c4d20; outline-offset: 5px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-underline-offset: 0.24em; }
+    a:focus-visible { outline: 3px solid #a25126; outline-offset: 5px; }
     h1, h2, h3, p, dl, dd { margin: 0; }
-    .wrap { width: min(100% - 48px, 1060px); margin-inline: auto; }
-
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
+    .wrap { width: min(100% - 48px, 1040px); margin-inline: auto; }
     .site-header .wrap {
-      min-height: 76px;
+      min-height: 72px;
       display: flex;
-      gap: 0.75rem 1.5rem;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      padding-block: 0.65rem;
       border-bottom: 1px solid var(--line);
     }
-
     .person { font-weight: 750; }
-    nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
-    nav a { color: var(--muted); font-size: 0.92rem; text-underline-offset: 0.24em; }
-    .hero { padding-block: clamp(2.75rem, 8vw, 6.1rem) clamp(2.5rem, 6vw, 4.5rem); }
-    .eyebrow { color: var(--green); font-weight: 750; font-size: 0.75rem; letter-spacing: 0.11em; text-transform: uppercase; }
-    h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -0.035em; }
-    h1 { max-width: 13ch; margin-block: 0.65rem 1rem; font-size: clamp(2.7rem, 7.8vw, 6rem); line-height: 0.99; }
-    .summary { max-width: 58ch; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); }
-    .meta { display: flex; flex-wrap: wrap; gap: 0.7rem 2.5rem; margin-top: 1.6rem; }
-    .meta dt { font-size: 0.75rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .meta dd { font-weight: 650; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; font-size: 0.9rem; color: var(--muted); }
 
-    .role {
-      padding: clamp(1.25rem, 4vw, 2.4rem);
-      border-left: 4px solid var(--green);
-      background: var(--light);
+    .hero { padding-block: clamp(2.7rem, 7vw, 5.8rem) clamp(2.3rem, 5vw, 4rem); }
+    .eyebrow, dt { font-size: 0.76rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); }
+    h1 { max-width: 19ch; margin: 0.65rem 0 1.2rem; font-size: clamp(2.65rem, 6.8vw, 5.6rem); }
+    .intro { max-width: 64ch; color: var(--muted); font-size: clamp(1.05rem, 2.1vw, 1.24rem); }
+    .facts {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: 0.6rem 2.3rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+      margin-top: 1.65rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
     }
+    dd { font-weight: 650; }
 
-    .role h2, .checks h2 { font-size: clamp(1.7rem, 3.5vw, 2.45rem); line-height: 1.15; }
-    .role .position { margin-top: 0.4rem; color: var(--green); font-size: 0.92rem; font-weight: 650; }
-    .timeline-section { padding-block: clamp(2.7rem, 7vw, 5.25rem); }
-    .timeline-section h2 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1.5rem; }
+    .section { padding-bottom: clamp(2.7rem, 6vw, 4.9rem); }
+    h2 { font-size: clamp(2.1rem, 4.9vw, 3.8rem); margin-bottom: 1.25rem; }
+    h3 { font-size: 1.08rem; line-height: 1.35; margin-bottom: 0.45rem; }
+    .decisions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .decision { padding: clamp(1.1rem, 2.5vw, 1.6rem); background: var(--light); border-top: 3px solid var(--green); }
+    .decision p, .timeline p, footer { color: var(--muted); }
+    .handoff { background: var(--green); color: var(--white); padding: clamp(1.25rem, 4.5vw, 2.5rem); }
+    .handoff h2 { font-size: clamp(1.85rem, 3.8vw, 3rem); margin-bottom: 0.8rem; }
+    .handoff p { max-width: 72ch; }
+    .handoff p + p { margin-top: 0.65rem; }
+
     .timeline { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
     .timeline li {
       display: grid;
-      grid-template-columns: minmax(8rem, 0.95fr) minmax(0, 2.9fr) minmax(7rem, 1.05fr);
-      gap: 0.4rem clamp(1rem, 3vw, 2rem);
-      padding: 1.1rem 0;
+      grid-template-columns: minmax(8rem, 1fr) minmax(0, 3.2fr);
+      gap: 0.3rem 1.4rem;
+      padding: 0.9rem 0;
       border-bottom: 1px solid var(--line);
     }
-    .date { color: var(--green); font-size: 0.93rem; font-weight: 750; padding-top: 0.15rem; }
-    .timeline h3, .checks h3 { font-size: 1.05rem; line-height: 1.4; }
-    .timeline h3 + p { margin-top: 0.25rem; color: var(--muted); }
-    .owner { color: var(--muted); font-size: 0.92rem; }
-    .owner strong { display: block; color: var(--green); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .timeline .date { color: var(--green); font-weight: 750; }
+    .timeline strong { color: var(--ink); }
+    .close { max-width: 72ch; }
+    footer { padding-block: 1.1rem 2rem; border-top: 1px solid var(--line); font-size: 0.88rem; }
 
-    .checks { background: var(--green); color: var(--white); padding: clamp(1.35rem, 4vw, 2.5rem); }
-    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2.5rem; margin-top: 1rem; }
-    .checks h3 { margin-bottom: 0.3rem; }
-    .checks p { color: #eef3ec; }
-    footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.9rem; }
-
-    @media (max-width: 650px) {
-      .wrap { width: min(100% - 32px, 1060px); }
-      .site-header .wrap { min-height: 0; padding-block: 0.8rem; flex-wrap: wrap; }
-      .role, .check-grid, .timeline li { grid-template-columns: 1fr; }
-      .owner strong { display: inline; margin-right: 0.25rem; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, 1040px); }
+      .facts, .decisions, .timeline li { grid-template-columns: 1fr; }
     }
-
     @media print {
-      body, .role, .checks { background: #fff; color: #000; }
+      @page { margin: 0.55in; }
+      body, .decision, .handoff { background: white; color: black; }
       .wrap { width: 100%; }
+      .site-header .wrap { min-height: 0; }
       nav { display: none; }
-      .site-header .wrap { min-height: 0; padding-bottom: 0.35rem; }
-      h1 { max-width: none; font-size: 2.3rem; }
-      .meta { margin-top: 0.6rem; }
-      .hero, .timeline-section { padding-block: 1rem; }
-      .role, .checks { padding: 0.6rem; }
-      .timeline li { break-inside: avoid; padding-block: 0.35rem; }
-      .checks { border: 1px solid var(--line); break-inside: avoid; }
-      .checks p { color: var(--ink); }
+      .hero { padding-block: 1.3rem; }
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.75rem; }
+      .section { padding-bottom: 1.2rem; }
+      .handoff, .decision, .timeline li { break-inside: avoid; }
+      .handoff { border: 1px solid var(--line); }
+      .decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .timeline li { grid-template-columns: 8rem 1fr; }
     }
   </style>
 </head>
@@ -107,8 +103,9 @@
     <div class="wrap">
       <p class="person">Nathan Hollister</p>
       <nav aria-label="On this page">
+        <a href="#role">My role</a>
         <a href="#timeline">Timeline</a>
-        <a href="#readiness">Readiness checks</a>
+        <a href="#close">Program close</a>
       </nav>
     </div>
   </header>
@@ -116,111 +113,62 @@
   <main class="wrap">
     <div class="hero">
       <p class="eyebrow">Project management work sample</p>
-      <h1>2026 Upward Bound Summer Academy</h1>
-      <p class="summary">A five-week college-preparation program for high school students. The implementation plan moved from asynchronous coursework to residential instruction, then closed with graduation and a separate enrichment trip.</p>
-      <dl class="meta">
-        <div>
-          <dt>Institution</dt>
-          <dd>WVU Tech</dd>
-        </div>
-        <div>
-          <dt>Location</dt>
-          <dd>Beckley, West Virginia</dd>
-        </div>
-        <div>
-          <dt>Planning and delivery</dt>
-          <dd>February to July 2026</dd>
-        </div>
+      <h1>Planning the 2026 Upward Bound Summer Academy</h1>
+      <p class="intro">The first week of WVU Tech’s Summer Academy was online, but students had to activate their accounts on campus. That meant the virtual launch depended on both faculty planning and student onboarding. I coordinated faculty preparation and helped plan student onboarding and peer mentor staffing for the transition to residential instruction.</p>
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Assistant Director, TRIO Upward Bound</dd></div>
+        <div><dt>Program scope</dt><dd>Five weeks of virtual and campus programming</dd></div>
+        <div><dt>Setting</dt><dd>WVU Tech, Beckley, West Virginia</dd></div>
       </dl>
     </div>
 
-    <section class="role" aria-labelledby="role">
-      <div>
-        <h2 id="role">My role</h2>
-        <p class="position">Assistant Director, TRIO Upward Bound</p>
+    <section class="section" aria-labelledby="role">
+      <h2 id="role">What I managed</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Faculty recruitment</h3>
+          <p>I recruited summer faculty for a program that began with asynchronous coursework and moved into on-campus classes in English, speech, science, and math. Faculty staffing and the instructional plan had to come together before students arrived for the residential phase.</p>
+        </div>
+        <div class="decision">
+          <h3>Instructional preparation</h3>
+          <p>I coordinated faculty preparation around an April 10 deadline for written plans for the virtual week. The May planning agenda covered pre- and post-assessments, attendance in every class, and requirements for final student presentations.</p>
+        </div>
+        <div class="decision">
+          <h3>Student and staff readiness</h3>
+          <p>I helped plan student onboarding and peer mentor staffing. The team’s plan called for students to activate accounts before remote coursework, for staff appointments to be processed, and for mentors to be trained before taking on residential responsibilities.</p>
+        </div>
       </div>
-      <p>I recruited summer faculty, helped plan peer mentor staffing and student onboarding, and coordinated faculty preparation for the virtual and residential phases.</p>
     </section>
 
-    <section class="timeline-section" aria-labelledby="timeline">
+    <section class="section" aria-labelledby="handoff">
+      <div class="handoff">
+        <h2 id="handoff">What had to happen before each launch</h2>
+        <p><strong>Before June 1:</strong> Faculty needed written lesson plans, and students needed to activate their accounts on campus before they could start remote coursework.</p>
+        <p><strong>Before residential instruction:</strong> Program staff had separate responsibilities for processing appointments, preparing mentors, and arranging transportation. Faculty prepared to teach four morning courses and record attendance by class.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline">
       <h2 id="timeline">Implementation timeline</h2>
       <ol class="timeline" role="list">
-        <li>
-          <p class="date">February to April</p>
-          <div>
-            <h3>Staffing and course design</h3>
-            <p>Recruit faculty and plan peer mentor staffing. Set April 10 as the deadline for written plans for the virtual week.</p>
-          </div>
-          <p class="owner"><strong>Lead roles</strong> Assistant Director and faculty</p>
-        </li>
-        <li>
-          <p class="date"><time datetime="2026-05-09">May 9</time></p>
-          <div>
-            <h3>Faculty planning meeting</h3>
-            <p>Review pre- and post-assessments, attendance procedures, and requirements for final student presentations.</p>
-          </div>
-          <p class="owner"><strong>Lead roles</strong> Assistant Director and faculty</p>
-        </li>
-        <li>
-          <p class="date">Before June 1</p>
-          <div>
-            <h3>Launch preparation</h3>
-            <p>Process faculty and mentor appointments, prepare mentors, and arrange on-campus activation of student accounts.</p>
-          </div>
-          <p class="owner"><strong>Lead roles</strong> Program staff and campus IT</p>
-        </li>
-        <li>
-          <p class="date">June 1–5</p>
-          <div>
-            <h3>Virtual instruction</h3>
-            <p>Begin asynchronous coursework using the faculty plans prepared in April.</p>
-          </div>
-          <p class="owner"><strong>Lead</strong> Faculty</p>
-        </li>
-        <li>
-          <p class="date">June 8–26</p>
-          <div>
-            <h3>Residential instruction</h3>
-            <p>Run three weeks of on-campus instruction in English, speech, science, and math. Record attendance in each class.</p>
-          </div>
-          <p class="owner"><strong>Lead roles</strong> Faculty and peer mentors</p>
-        </li>
-        <li>
-          <p class="date">June 29–July 2</p>
-          <div>
-            <h3>Presentations and graduation</h3>
-            <p>Schedule student presentations for June 30 and July 1 and graduation for July 2.</p>
-          </div>
-          <p class="owner"><strong>Lead roles</strong> Faculty and program staff</p>
-        </li>
-        <li>
-          <p class="date">July 6–9</p>
-          <div>
-            <h3>Enrichment trip</h3>
-            <p>Coordinate the Cincinnati trip itinerary, transportation, lodging, and activities.</p>
-          </div>
-          <p class="owner"><strong>Lead roles</strong> Program Director and program staff</p>
-        </li>
+        <li><p class="date">February to April</p><p><strong>Staffing and course design.</strong> Begin faculty outreach and set April 10 as the deadline for the written virtual-week plan.</p></li>
+        <li><p class="date"><time datetime="2026-05-09">May 9</time></p><p><strong>Faculty planning.</strong> Review assessment, attendance, and presentation expectations.</p></li>
+        <li><p class="date">Before June 1</p><p><strong>Launch preparation.</strong> Arrange account activation, process appointments, and prepare peer mentors.</p></li>
+        <li><p class="date">June 1–5</p><p><strong>Virtual instruction.</strong> Open with a week of asynchronous coursework.</p></li>
+        <li><p class="date">June 8–July 1</p><p><strong>Residential instruction.</strong> Move to campus for English, speech, science, and math, with final presentations scheduled for June 30 and July 1.</p></li>
+        <li><p class="date"><time datetime="2026-07-02">July 2</time></p><p><strong>Closing ceremony.</strong> Hold the Summer Academy graduation.</p></li>
+        <li><p class="date">July 6–9</p><p><strong>Enrichment trip.</strong> The program director and staff coordinate travel to Cincinnati.</p></li>
       </ol>
     </section>
 
-    <section class="checks" aria-labelledby="readiness">
-      <h2 id="readiness">Readiness checks</h2>
-      <div class="check-grid">
-        <div>
-          <h3>Before virtual launch</h3>
-          <p>Verify that faculty have submitted lesson plans and students can sign in.</p>
-        </div>
-        <div>
-          <h3>Before residential instruction</h3>
-          <p>Confirm staff appointments, mentor training, and transportation arrangements.</p>
-        </div>
-      </div>
+    <section class="section close" aria-labelledby="close">
+      <h2 id="close">Program close</h2>
+      <p>The schedule reserved June 30 and July 1 for final student presentations and July 2 for graduation. A separate workstream covered the July 6–9 Cincinnati trip. The program director and staff coordinated the itinerary, transportation, lodging, and activities.</p>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>Reconstructed from 2026 planning records and faculty communications.</p>
+    <p>Reconstructed from 2026 summer planning records and faculty communications.</p>
   </footer>
 </body>
 </html>
