@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A project management case study by Nathan Hollister on redesigning intake, school outreach, and financial workflows at WVU Tech TRIO Upward Bound.">
+  <meta name="description" content="A seven-year program development and operational transformation case study by Nathan Hollister at WVU Tech TRIO Upward Bound.">
   <meta name="theme-color" content="#172b27">
-  <title>SharePoint Operations Case Study | Nathan Hollister</title>
+  <title>Program Development &amp; Operations Transformation | Nathan Hollister</title>
   <style>
     :root {
       color-scheme: light;
@@ -109,6 +109,8 @@
     }
     .scope dt { font-family: Georgia, serif; font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.15; }
     .scope dd { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .metric-note { margin-top: 1rem; font-size: 0.84rem; color: var(--muted); }
+    .scope > div { min-width: 0; }
     .card p + p { margin-top: 0.7rem; }
     .decisions { margin-top: 1.35rem; border-top: 1px solid var(--line); }
     .decisions > div {
@@ -147,6 +149,7 @@
     @media (max-width: 650px) {
       .wrap { width: min(100% - 32px, 1100px); }
       .facts, .split, .workstreams, .decisions > div, .outcomes { grid-template-columns: 1fr; }
+      .scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 390px) { .flow, .scope, .outcome-highlight { grid-template-columns: 1fr; } }
     @media print {
@@ -170,62 +173,74 @@
       <nav aria-label="On this page">
         <a href="#scope">Scope</a>
         <a href="#workstreams">Workstreams</a>
-        <a href="#decisions">Design decisions</a>
+        <a href="#decisions">Implementation</a>
         <a href="#field-operations">Field example</a>
         <a href="#results">Results</a>
       </nav>
     </header>
     <div class="hero wrap">
       <p class="label">Project management case study</p>
-      <h1>Cross-functional workflow transformation</h1>
-      <p class="lead">I led a SharePoint implementation at WVU Tech TRIO Upward Bound that supported a threefold increase in academic-year service delivery. The new workflows simplified service tracking, helped staff identify students who needed support and intervene sooner, and improved communication among program staff, school partners, and leadership.</p>
+      <h1>Seven years of program transformation</h1>
+      <p class="lead">Over seven years at WVU Tech TRIO Upward Bound, I helped expand an established, successful federally funded program into a more extensive, data-driven, and digitally integrated operation. I built school partnerships from the ground up in Raleigh County, helped increase academic-year service delivery approximately threefold, and developed the administrative infrastructure that gives leadership greater visibility into participant performance, grant finances, and program priorities.</p>
     </div>
     <dl class="facts wrap">
       <div><dt class="label">Role</dt><dd>Project lead and Assistant Director</dd></div>
       <div><dt class="label">Organization</dt><dd>WVU Tech TRIO Upward Bound</dd></div>
-      <div><dt class="label">Platform</dt><dd>Microsoft SharePoint</dd></div>
+      <div><dt class="label">Focus</dt><dd>Program development, operations, and governance</dd></div>
     </dl>
   </div>
 
   <main class="wrap" id="main">
-    <section class="section split" aria-labelledby="scope">
-      <h2 id="scope">Scope and delivery challenge</h2>
-      <div class="copy">
-        <p>Our team recruited students, delivered services across multiple schools, tracked grant expenses, and prepared federal reports. Those responsibilities ran concurrently. Each had its own deadlines, documentation requirements, and handoffs between staff, schools, or university offices.</p>
-        <p>When work passed from one person to another through paper forms, phone calls, and mail, it was hard to tell what still needed attention, whether that meant reviewing an application, documenting a school visit and any follow-up, or gathering receipts and reconciling an expense.</p>
-        <p>I led the workflow design, built the SharePoint pages, implemented electronic intake and automated filing, and trained staff on how to process applications and record services consistently. The implementation had to support daily work while keeping participant records in Blumen and financial transactions in university systems.</p>
-        <dl class="scope" aria-label="Program and project scope">
-          <div><dt>7</dt><dd>high schools in the service area</dd></div>
-          <div><dt>100</dt><dd>students the grant was funded to serve</dd></div>
-          <div><dt>5 years</dt><dd>of program records consolidated in SharePoint</dd></div>
-        </dl>
+    <section class="section" aria-labelledby="scope">
+      <h2 id="scope">Program scope and impact</h2>
+      <div class="split">
+        <p class="copy">The program was meeting federal performance objectives when I arrived. The opportunity was to build on that foundation by expanding access, increasing service capacity, and developing systems that could support a more complex operation.</p>
+        <p class="copy">School-based services had typically been delivered through monthly visits, and administrative work relied on paper forms, phone calls, and mail. Over time, I helped build new school relationships, establish digital-first workflows, and integrate service tracking, financial management, and reporting into the daily work of the program.</p>
       </div>
+      <dl class="scope" aria-label="Program scope and operational impact">
+        <div><dt>7 years</dt><dd>of program development and operational improvement</dd></div>
+        <div><dt>3×</dt><dd>approximate increase in academic-year service delivery</dd></div>
+        <div><dt>7 schools</dt><dd>served across Fayette and Raleigh counties</dd></div>
+        <div><dt>$2.33M</dt><dd>authorized program funding, 2022–2027 grant cycle</dd></div>
+        <div><dt>$469K</dt><dd>annual federal grant award</dd></div>
+        <div><dt>100</dt><dd>participants the grant is funded to serve annually</dd></div>
+      </dl>
+      <p class="metric-note">Funding figures reflect the program’s Grant Award Notification, not individual fundraising or expenditures. Service growth reflects the change in academic-year service delivery.</p>
     </section>
 
     <section class="section" aria-labelledby="workstreams">
-      <h2 id="workstreams">Implementation by workstream</h2>
+      <h2 id="workstreams">Strategic workstreams</h2>
       <div class="workstreams">
         <article class="card">
-          <h3>Applicant intake and onboarding</h3>
-          <p>I moved application intake online and used Power Automate to file submissions electronically. I brought the intake tracker, supporting documents, and welcome materials together in SharePoint.</p>
-          <p>That gave staff a common starting point for reviewing documents, checking eligibility, scheduling interviews, and progressing applications through selection and enrollment. Staff continued to maintain participant records in Blumen.</p>
+          <h3>Program development and school partnerships</h3>
+          <p>I helped establish the program’s presence in Raleigh County from the ground up, developing relationships with school counselors and administrators and building recruitment and service delivery channels. Those relationships expanded the program’s reach and supported ongoing collaboration across two counties.</p>
         </article>
         <article class="card">
-          <h3>School outreach and service delivery</h3>
-          <p>I built a dashboard that brought together the visit calendar, service documentation form, reference files, and milestone tracking. Staff had an entry point for documenting visits and a review view for checking progress.</p>
-          <p>I documented how staff should record services consistently across schools. I used visit and attendance data to identify participants who needed follow-up and to review outreach coverage.</p>
+          <h3>Service delivery and participant success</h3>
+          <p>I developed systems for documenting school visits, tracking attendance and participant milestones, and identifying students who needed follow-up. These tools helped staff deliver more services, recognize emerging needs, and coordinate interventions earlier.</p>
         </article>
         <article class="card">
-          <h3>Grant spending and reconciliation</h3>
-          <p>I put expense trackers alongside purchasing and reconciliation guidance. Routine tracking could start in SharePoint, while approvals and transactions continued through the university’s finance processes.</p>
-          <p>For reconciliation, staff still needed to match recorded expenses with receipts and submissions and confirm the appropriate grant allocation. The hub made the related instructions and trackers available from one place.</p>
+          <h3>Digital-first operations</h3>
+          <p>I replaced traditional paper-based workflows with electronic intake, shared document repositories, status trackers, and automated filing. Staff gained a consistent process for reviewing eligibility, coordinating interviews, and moving applications through selection and enrollment.</p>
+        </article>
+        <article class="card">
+          <h3>Grant management and financial oversight</h3>
+          <p>I built a centralized grant management dashboard and developed budget tracking and reporting tools to support spending decisions, expense reconciliation, and allocation planning. Leadership gained a clearer view of available resources, commitments, and operational needs.</p>
+        </article>
+        <article class="card">
+          <h3>Performance analytics and leadership reporting</h3>
+          <p>I developed participant reporting systems and Power Automate workflows that keep leadership informed of field activities, recruitment, attendance, and follow-up needs. Recurring reports make operational data available for planning, prioritization, and administrative decisions.</p>
+        </article>
+        <article class="card">
+          <h3>Governance and institutional continuity</h3>
+          <p>I consolidated five years of program records in SharePoint and brought operational procedures, compliance guidance, and active trackers together. This work improved access to institutional knowledge, supported cross-training, and strengthened consistency across staff and reporting cycles.</p>
         </article>
       </div>
     </section>
 
     <section class="section" aria-labelledby="decisions">
-      <h2 id="decisions">Design decisions and tradeoffs</h2>
-      <p class="copy">I designed around the points where work changed hands or moved into another system.</p>
+      <h2 id="decisions">Implementation example: SharePoint and Power Automate</h2>
+      <p class="copy">SharePoint was one component of the broader transformation. I designed its workflows around the points where work changed hands or moved into another system, while preserving Blumen and university finance systems as the official systems of record.</p>
       <dl class="decisions">
         <div>
           <dt>Automate filing and keep review with staff</dt>
@@ -242,6 +257,10 @@
         <div>
           <dt>Design for staff adoption</dt>
           <dd>I trained staff on intake procedures and documented how to record services across schools. The pages made those instructions available next to the links staff used to do the work.</dd>
+        </div>
+        <div>
+          <dt>Build reporting into the workflow</dt>
+          <dd>Power Automate connected field documentation with leadership updates, reducing the need to assemble information from separate sources and giving management a clearer view of emerging needs.</dd>
         </div>
       </dl>
     </section>
@@ -261,30 +280,31 @@
     </section>
 
     <section class="section" aria-labelledby="results">
-      <h2 id="results">Operational outcomes</h2>
-      <div class="outcome-highlight">
-        <p class="outcome-number">3×</p>
-        <div>
-          <h3>Academic-year service delivery</h3>
-          <p>The redesigned workflows supported a threefold increase in service delivery during the academic year. Staff could track activity, identify students who needed support, and carry out interventions sooner.</p>
-        </div>
-      </div>
+      <h2 id="results">Organizational outcomes</h2>
       <div class="outcomes">
         <div>
-          <h3>Less manual handling at intake</h3>
-          <p>Electronic submissions and Power Automate took routine application filing out of the staff workflow. The intake tracker gave staff a shared place to pick up the next step, whether that was reviewing documentation, checking eligibility, or scheduling an interview.</p>
+          <h3>Expanded service capacity</h3>
+          <p>New school partnerships and improved coordination supported broader geographic coverage and approximately three times the academic-year service delivery of the earlier model.</p>
         </div>
         <div>
-          <h3>Faster student follow-up</h3>
-          <p>Staff could review visit and attendance records alongside student milestones to see who needed support. Keeping the service record and follow-up information accessible made it easier to recognize an issue, agree on the next action, and act on it sooner.</p>
+          <h3>More informed administrative decisions</h3>
+          <p>Centralized financial and participant reporting gave leadership greater visibility into program activity, resource needs, and competing priorities, supporting more timely and informed decisions.</p>
         </div>
         <div>
-          <h3>Better communication across stakeholders</h3>
-          <p>Staff had a common reference for what had happened and what still needed attention. That improved handoffs within the team and gave conversations with school partners and updates to program leadership a clearer starting point.</p>
+          <h3>Faster participant follow-up</h3>
+          <p>Staff could review service activity and attendance alongside participant milestones, identify emerging needs, and coordinate targeted support sooner.</p>
         </div>
         <div>
-          <h3>More accessible records and procedures</h3>
-          <p>Consolidating five years of program records in SharePoint gave staff one place to look for prior-year material. The intake and budget pages placed active trackers alongside the procedures staff needed to review applications or reconcile expenses.</p>
+          <h3>Stronger stakeholder communication</h3>
+          <p>Automated updates and shared operational information improved handoffs among program staff and gave leadership and school partners a clearer view of activity and outstanding needs.</p>
+        </div>
+        <div>
+          <h3>Less manual administration</h3>
+          <p>Electronic submissions, automated filing, and centralized trackers reduced routine handling of applications and made it easier to coordinate work through successive stages of review.</p>
+        </div>
+        <div>
+          <h3>Greater organizational continuity</h3>
+          <p>Consolidated records, documented procedures, and cross-training resources reduced reliance on informal knowledge and established infrastructure that can support future staff and grant cycles.</p>
         </div>
       </div>
     </section>
