@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A seven-year program development and operational transformation case study by Nathan Hollister at WVU Tech TRIO Upward Bound.">
+  <meta name="theme-color" content="#172B4D">
+  <title>Program Development &amp; Operations Transformation | Nathan Hollister</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172B4D;
+      --muted: #46566C;
+      --accent: #355478;
+      --paper: #F4F1EA;
+      --white: #FFFFFF;
+      --line: #D5D5D1;
+      --light: #E7EDF3;
+      --bright: #E1CE9D;
+      font-family: system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    p, h1, h2, h3, dl, dd { margin: 0; }
+    a { color: inherit; text-underline-offset: 0.25em; }
+    a:focus-visible { outline: 3px solid #B39459; outline-offset: 5px; }
+    .wrap { width: min(100% - 48px, 1100px); margin-inline: auto; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; text-wrap: balance; }
+
+    .dark { color: var(--white); background: var(--ink); }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      flex-wrap: wrap;
+      padding-block: 1.05rem;
+      border-bottom: 1px solid #465B7A;
+    }
+    .person { font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; font-size: 0.88rem; color: #E4EAF3; }
+    a.skip {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--white);
+      color: var(--ink);
+      transform: translateY(-160%);
+      z-index: 1;
+    }
+    a.skip:focus { transform: translateY(0); }
+
+    .hero { padding-block: clamp(3rem, 8vw, 6.6rem) clamp(2.5rem, 7vw, 5rem); }
+    .label { font-size: 0.76rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+    .hero .label { color: var(--bright); }
+    h1 { max-width: 17ch; margin: 0.65rem 0 1.3rem; font-size: clamp(2.7rem, 7.7vw, 6.1rem); }
+    .lead { max-width: 69ch; color: #E4EAF3; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.8fr;
+      gap: 0.75rem 1.5rem;
+      padding-block: 1.15rem;
+      border-top: 1px solid #465B7A;
+    }
+    .facts dt { color: var(--bright); }
+    .facts dd { font-size: 0.92rem; margin-top: 0.1rem; }
+
+    .section { padding-block: clamp(2.6rem, 6.4vw, 5.2rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(2.1rem, 5vw, 3.8rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.14rem; line-height: 1.35; margin-bottom: 0.45rem; }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      align-items: start;
+      gap: 0.5rem clamp(1.5rem, 6vw, 5rem);
+    }
+    .split p + p { margin-top: 0.85rem; }
+    .copy { color: var(--muted); }
+
+    .workstreams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .card { padding: clamp(1rem, 2.5vw, 1.65rem); background: var(--white); border-top: 3px solid var(--accent); }
+    .card p { color: var(--muted); }
+
+    .example { padding: clamp(1.25rem, 4.8vw, 3rem); background: var(--light); }
+    .example h2 { max-width: 22ch; }
+    .example > p { max-width: 72ch; color: var(--muted); }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      padding-left: 0;
+      margin: 1.35rem 0;
+      list-style: none;
+    }
+    .flow li { padding: 0.75rem 0.8rem; background: var(--white); border-top: 2px solid var(--accent); }
+    .flow p { color: var(--muted); font-size: 0.93rem; }
+    .flow h3 { font-size: 1rem; }
+    .result { padding-top: 0.85rem; border-top: 1px solid #BBC8D6; }
+    .scope {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem 1.5rem;
+      margin: 1.4rem 0 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .scope dt { font-family: Georgia, serif; font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.15; }
+    .scope dd { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .metric-note { margin-top: 1rem; font-size: 0.84rem; color: var(--muted); }
+    .scope > div { min-width: 0; }
+    .card p + p { margin-top: 0.7rem; }
+    .decisions { margin-top: 1.35rem; border-top: 1px solid var(--line); }
+    .decisions > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+      gap: 0.2rem 1.35rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .decisions dt { font-weight: 730; }
+    .decisions dd { color: var(--muted); }
+    .outcome-highlight {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.45rem clamp(1rem, 4vw, 2.2rem);
+      padding: clamp(1.1rem, 3vw, 1.9rem);
+      margin-top: 1.2rem;
+      background: var(--light);
+      border-left: 4px solid var(--accent);
+    }
+    .outcome-highlight h3 { margin-bottom: 0.2rem; }
+    .outcome-highlight p { color: var(--muted); }
+    .outcome-highlight .outcome-number {
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+    }
+    .outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.8rem; margin-top: 1.25rem; }
+    .outcomes > div { border-left: 2px solid var(--accent); padding-left: 0.85rem; }
+    .outcomes p { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding-block: 1.15rem 2rem; color: var(--muted); font-size: 0.86rem; }
+
+    @media (max-width: 800px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 32px, 1100px); }
+      .facts, .split, .workstreams, .decisions > div, .outcomes { grid-template-columns: 1fr; }
+      .scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 390px) { .flow, .scope, .outcome-highlight { grid-template-columns: 1fr; } }
+    @media print {
+      @page { margin: 0.55in; }
+      body, .dark, .example { background: white; color: black; }
+      .hero .label, .facts dt, .lead { color: var(--ink); }
+      .wrap { width: 100%; }
+      nav, a.skip { display: none; }
+      .hero, .section { padding-block: 1rem; }
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.65rem; }
+      .card, .flow li, .scope > div, .decisions > div, .outcomes > div { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="dark">
+    <header class="site-header wrap">
+      <a class="person" href="index.html" aria-label="Nathan Hollister portfolio home">Nathan Hollister</a>
+      <nav aria-label="On this page">
+        <a href="index.html">Portfolio home</a>
+        <a href="#scope">Scope</a>
+        <a href="#workstreams">Workstreams</a>
+        <a href="#decisions">Implementation</a>
+        <a href="#field-operations">Field example</a>
+        <a href="#results">Results</a>
+      </nav>
+    </header>
+    <div class="hero wrap">
+      <p class="label">Project management case study</p>
+      <h1>Seven years of program transformation</h1>
+      <p class="lead">Over seven years at WVU Tech TRIO Upward Bound, I helped expand an established, successful federally funded program into a more extensive, data-driven, and digitally integrated operation. I built school partnerships from the ground up in Raleigh County, helped increase academic-year service delivery approximately threefold, and developed the administrative infrastructure that gives leadership greater visibility into participant performance, grant finances, and program priorities.</p>
+    </div>
+    <dl class="facts wrap">
+      <div><dt class="label">Role</dt><dd>Project lead and Assistant Director</dd></div>
+      <div><dt class="label">Organization</dt><dd>WVU Tech TRIO Upward Bound</dd></div>
+      <div><dt class="label">Focus</dt><dd>Program development, operations, and governance</dd></div>
+    </dl>
+  </div>
+
+  <main class="wrap" id="main">
+    <section class="section" aria-labelledby="scope">
+      <h2 id="scope">Program scope and impact</h2>
+      <div class="split">
+        <p class="copy">The program was meeting federal performance objectives when I arrived. The opportunity was to build on that foundation by expanding access, increasing service capacity, and developing systems that could support a more complex operation.</p>
+        <p class="copy">School-based services had typically been delivered through monthly visits, and administrative work relied on paper forms, phone calls, and mail. Over time, I helped build new school relationships, establish digital-first workflows, and integrate service tracking, financial management, and reporting into the daily work of the program.</p>
+      </div>
+      <dl class="scope" aria-label="Program scope and operational impact">
+        <div><dt>7 years</dt><dd>of program development and operational improvement</dd></div>
+        <div><dt>3×</dt><dd>approximate increase in academic-year service delivery</dd></div>
+        <div><dt>7 schools</dt><dd>served across Fayette and Raleigh counties</dd></div>
+        <div><dt>$2.33M</dt><dd>authorized program funding, 2022–2027 grant cycle</dd></div>
+        <div><dt>$469K</dt><dd>annual federal grant award</dd></div>
+        <div><dt>100</dt><dd>participants the grant is funded to serve annually</dd></div>
+      </dl>
+      <p class="metric-note">Funding figures reflect the program’s Grant Award Notification, not individual fundraising or expenditures. Service growth reflects the change in academic-year service delivery.</p>
+    </section>
+
+    <section class="section" aria-labelledby="workstreams">
+      <h2 id="workstreams">Strategic workstreams</h2>
+      <div class="workstreams">
+        <article class="card">
+          <h3>Program development and school partnerships</h3>
+          <p>I helped establish the program’s presence in Raleigh County from the ground up, developing relationships with school counselors and administrators and building recruitment and service delivery channels. Those relationships expanded the program’s reach and supported ongoing collaboration across two counties.</p>
+        </article>
+        <article class="card">
+          <h3>Service delivery and participant success</h3>
+          <p>I developed systems for documenting school visits, tracking attendance and participant milestones, and identifying students who needed follow-up. These tools helped staff deliver more services, recognize emerging needs, and coordinate interventions earlier.</p>
+        </article>
+        <article class="card">
+          <h3>Digital-first operations</h3>
+          <p>I replaced traditional paper-based workflows with electronic intake, shared document repositories, status trackers, and automated filing. Staff gained a consistent process for reviewing eligibility, coordinating interviews, and moving applications through selection and enrollment.</p>
+        </article>
+        <article class="card">
+          <h3>Grant management and financial oversight</h3>
+          <p>I built a centralized grant management dashboard and developed budget tracking and reporting tools to support spending decisions, expense reconciliation, and allocation planning. Leadership gained a clearer view of available resources, commitments, and operational needs.</p>
+        </article>
+        <article class="card">
+          <h3>Performance analytics and leadership reporting</h3>
+          <p>I developed participant reporting systems and Power Automate workflows that keep leadership informed of field activities, recruitment, attendance, and follow-up needs. Recurring reports make operational data available for planning, prioritization, and administrative decisions.</p>
+        </article>
+        <article class="card">
+          <h3>Governance and institutional continuity</h3>
+          <p>I consolidated five years of program records in SharePoint and brought operational procedures, compliance guidance, and active trackers together. This work improved access to institutional knowledge, supported cross-training, and strengthened consistency across staff and reporting cycles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decisions">
+      <h2 id="decisions">Implementation example: SharePoint and Power Automate</h2>
+      <p class="copy">SharePoint was one component of the broader transformation. I designed its workflows around the points where work changed hands or moved into another system, while preserving Blumen and university finance systems as the official systems of record.</p>
+      <dl class="decisions">
+        <div>
+          <dt>Automate filing and keep review with staff</dt>
+          <dd>Power Automate handled the recurring filing step for electronic intake. Staff continued to review documentation and eligibility and make selection decisions.</dd>
+        </div>
+        <div>
+          <dt>Place data entry and review in the same workflow</dt>
+          <dd>The visit dashboard linked staff to the entry tools and included a view-only milestone checklist. Staff could review progress at a glance and use the designated link to make updates.</dd>
+        </div>
+        <div>
+          <dt>Keep the existing systems of record</dt>
+          <dd>SharePoint held working trackers, documents, and procedures. Blumen remained the place for participant and service records. University systems continued to handle purchases and reconciliation submissions.</dd>
+        </div>
+        <div>
+          <dt>Design for staff adoption</dt>
+          <dd>I trained staff on intake procedures and documented how to record services across schools. The pages made those instructions available next to the links staff used to do the work.</dd>
+        </div>
+        <div>
+          <dt>Build reporting into the workflow</dt>
+          <dd>Power Automate connected field documentation with leadership updates, reducing the need to assemble information from separate sources and giving management a clearer view of emerging needs.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="field-operations">
+      <div class="example">
+        <h2 id="field-operations">How a school visit moved through the workflow</h2>
+        <p>Recording that a visit happened was only part of the job. The team also needed to know what services were provided, which participant milestones needed attention, and where to direct future outreach.</p>
+        <ol class="flow" role="list">
+          <li><h3>Plan the visit</h3><p>Check the calendar and use the dashboard to find the forms and files needed for the visit.</p></li>
+          <li><h3>Document services</h3><p>Submit visit information through the designated form and maintain the relevant service records in Blumen.</p></li>
+          <li><h3>Update and review milestones</h3><p>Use the milestone entry link to make updates. Use the checklist view to review progress and identify open items.</p></li>
+          <li><h3>Review follow-up and coverage</h3><p>Use visit and attendance data to flag participants for follow-up and review how outreach was distributed across schools.</p></li>
+        </ol>
+        <p class="result"><strong>Management use.</strong> I analyzed school-visit activity alongside recruiting and participant coverage. The same work supported weekly leadership updates on recruitment, attendance, and engagement.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="results">
+      <h2 id="results">Organizational outcomes</h2>
+      <div class="outcomes">
+        <div>
+          <h3>Expanded service capacity</h3>
+          <p>New school partnerships and improved coordination supported broader geographic coverage and approximately three times the academic-year service delivery of the earlier model.</p>
+        </div>
+        <div>
+          <h3>More informed administrative decisions</h3>
+          <p>Centralized financial and participant reporting gave leadership greater visibility into program activity, resource needs, and competing priorities, supporting more timely and informed decisions.</p>
+        </div>
+        <div>
+          <h3>Faster participant follow-up</h3>
+          <p>Staff could review service activity and attendance alongside participant milestones, identify emerging needs, and coordinate targeted support sooner.</p>
+        </div>
+        <div>
+          <h3>Stronger stakeholder communication</h3>
+          <p>Automated updates and shared operational information improved handoffs among program staff and gave leadership and school partners a clearer view of activity and outstanding needs.</p>
+        </div>
+        <div>
+          <h3>Less manual administration</h3>
+          <p>Electronic submissions, automated filing, and centralized trackers reduced routine handling of applications and made it easier to coordinate work through successive stages of review.</p>
+        </div>
+        <div>
+          <h3>Greater organizational continuity</h3>
+          <p>Consolidated records, documented procedures, and cross-training resources reduced reliance on informal knowledge and established infrastructure that can support future staff and grant cycles.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><a href="index.html">Nathan Hollister · Professional portfolio</a></footer>
+</body>
+</html>
